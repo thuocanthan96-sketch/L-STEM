@@ -50,85 +50,219 @@
 
     html {
       scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: #67C6F7 #FFF8E6;
     }
 
+    /* =========================================================================
+       CHỦ ĐỀ: PICNIC TƯƠI SÁNG — STICKER XANH DƯƠNG & VIBE PICNIC DỄ THƯƠNG
+       ========================================================================= */
+    :root {
+      --berry: #FF5C77;
+      --berry-l: #FF94A8;
+      --berry-d: #C42B48;
+      --leaf: #58CC36;
+      --leaf-l: #A8EE66;
+      --leaf-d: #227830;
+      --sun: #FFB830;
+      --sun-l: #FFE885;
+      --sun-d: #BD6808;
+      --sticker: #2D84D4;
+      --sky-l: #7FD2FA;
+      --sky-d: #1A5FA3;
+      --cream: #FFFDF6;
+      --picnic-pink: #FFF0F3;
+      --ink: #2A3550;
+      --sub: #5B6B8C;
+    }
+
+    /* Nền gradient xanh dương trời trong + nắng kem + cỏ non phủ caro picnic dịu nhẹ */
     body {
       font-family: 'Nunito', system-ui, sans-serif;
-      background:
-        radial-gradient(circle at 10% 8%, rgba(224, 244, 255, 0.9) 0%, transparent 42%),
-        radial-gradient(circle at 90% 14%, rgba(254, 249, 195, 0.85) 0%, transparent 44%),
-        radial-gradient(circle at 50% 96%, rgba(217, 237, 184, 0.55) 0%, transparent 48%),
-        #FFF6DF;
-      color: #2A3550;
+      background-color: #FFFDF5;
+      background-image:
+        linear-gradient(90deg, rgba(120, 192, 245, 0.085) 50%, transparent 50%),
+        linear-gradient(rgba(255, 152, 172, 0.065) 50%, transparent 50%),
+        radial-gradient(circle at 10% 8%, rgba(145, 218, 255, 0.58) 0%, transparent 45%),
+        radial-gradient(circle at 90% 14%, rgba(255, 234, 140, 0.52) 0%, transparent 46%),
+        radial-gradient(circle at 50% 94%, rgba(168, 238, 102, 0.32) 0%, transparent 50%),
+        linear-gradient(180deg, #DCF2FF 0%, #F4FAFF 28%, #FFFDF2 62%, #EFFCE2 100%);
+      background-size: 42px 42px, 42px 42px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+      background-attachment: fixed;
+      color: var(--ink);
       min-height: 100vh;
       overflow-x: hidden;
     }
 
+    h1, h2, h3, .font-display {
+      font-family: "Baloo 2", Quicksand, Nunito, system-ui, sans-serif;
+      letter-spacing: 0;
+    }
+
+    :focus-visible {
+      outline: 4px solid var(--sticker);
+      outline-offset: 3px;
+    }
+
     /* =========================================================================
-       HỆ THỐNG NÚT 3D PHONG CÁCH DUOLINGO TÔNG PASTEL TƯƠI SÁNG
+       THANH ĐIỀU HƯỚNG: GRADIENT XANH DƯƠNG SÁNG + VIỀN STICKER
+       ========================================================================= */
+    header.sticky {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(244, 251, 255, 0.96) 100%) !important;
+      border-bottom: 4px solid var(--sticker) !important;
+      box-shadow:
+        0 4px 0 #FFFFFF,
+        0 8px 0 rgba(45, 132, 212, 0.22),
+        0 14px 26px rgba(45, 132, 212, 0.12) !important;
+    }
+
+    header nav {
+      background: linear-gradient(180deg, #F2FAFF 0%, #E0F2FF 100%) !important;
+      border: 2.5px solid #8CC8F5 !important;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.90),
+        0 3px 0 rgba(45, 132, 212, 0.16) !important;
+    }
+
+    .kp-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(180deg, #FFF5B8 0%, #FFD666 50%, #FFB533 100%);
+      color: #5C2D00;
+      font: 800 12.5px/1 "Baloo 2", sans-serif;
+      letter-spacing: .01em;
+      padding: 6px 13px 6px 9px;
+      border-radius: 999px;
+      border: 2px solid #FFFFFF;
+      box-shadow:
+        0 0 0 2px #E08A1E,
+        0 3px 0 2px #C8710B,
+        inset 0 2px 0 rgba(255, 255, 255, .88),
+        0 6px 14px rgba(217, 119, 6, .22);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .group:hover .kp-pill {
+      transform: translateY(-1px);
+      box-shadow:
+        0 0 0 2px #E08A1E,
+        0 4px 0 2px #C8710B,
+        inset 0 2px 0 rgba(255, 255, 255, .92),
+        0 8px 16px rgba(217, 119, 6, .28);
+    }
+    .kp-pill-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2C86D6, #4DBA2E);
+      color: #FFFDF0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 1px 2px rgba(0, 0, 0, .18);
+      flex-shrink: 0;
+    }
+
+    .kp-badge {
+      background: linear-gradient(180deg, var(--berry-l), var(--berry));
+      border: 2.5px solid var(--berry-d);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, .55), 0 3px 0 var(--berry-d);
+    }
+
+    #nav-audio-btn {
+      background: linear-gradient(180deg, #EFF9FF 0%, #D9F1FF 100%) !important;
+      border-color: #8CC8F5 !important;
+      color: #1A5FA3 !important;
+      box-shadow: 0 2px 0 rgba(45, 132, 212, 0.18);
+    }
+    #nav-audio-btn:hover {
+      background: linear-gradient(180deg, #E1F4FF 0%, #C9EAFF 100%) !important;
+    }
+
+    /* =========================================================================
+       HỆ THỐNG NÚT 3D KẸO NGỌT PICNIC
        ========================================================================= */
     .btn-3d {
       transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, filter 0.15s ease;
       user-select: none;
     }
     .btn-3d:hover:not(:disabled) {
-      filter: brightness(1.03);
-      transform: translateY(-1px);
+      filter: brightness(1.04);
+      transform: translateY(-1.5px);
     }
     .btn-3d:active:not(:disabled) {
       transform: translateY(4px);
     }
 
     .btn-3d-green {
-      background: linear-gradient(180deg, #86D63E 0%, #4DBA2E 100%);
-      box-shadow: 0 5px 0 #1E6A2C, 0 10px 20px rgba(88, 179, 30, 0.22);
+      background: linear-gradient(180deg, var(--leaf-l) 0%, var(--leaf) 58%, #42B326 100%);
+      border: 3px solid var(--leaf-d);
+      box-shadow: inset 0 4px 0 rgba(255, 255, 255, .50), 0 5px 0 var(--leaf-d), 0 10px 20px rgba(71, 184, 52, 0.22) !important;
       color: #FFFFFF;
-    }
-    .btn-3d-green:active:not(:disabled) {
-      box-shadow: 0 1px 0 #1E6A2C;
     }
 
     .btn-3d-gold {
-      background: linear-gradient(180deg, #FEEB99 0%, #FFB02E 100%);
-      box-shadow: 0 5px 0 #B8650A, 0 8px 18px rgba(245, 183, 39, 0.24);
+      background: linear-gradient(180deg, var(--sun-l) 0%, var(--sun) 58%, #F59C12 100%);
+      border: 3px solid var(--sun-d);
+      box-shadow: inset 0 4px 0 rgba(255, 255, 255, .58), 0 5px 0 var(--sun-d), 0 10px 18px rgba(245, 156, 18, 0.24) !important;
       color: #4A3100;
-    }
-    .btn-3d-gold:active:not(:disabled) {
-      box-shadow: 0 1px 0 #B8650A;
     }
 
     .btn-3d-sky {
-      background: linear-gradient(180deg, #67C6F7 0%, #2C86D6 100%);
-      box-shadow: 0 5px 0 #1A5FA3, 0 8px 18px rgba(47, 164, 231, 0.22);
+      background: linear-gradient(180deg, var(--sky-l) 0%, var(--sticker) 58%, #2270BA 100%);
+      border: 3px solid var(--sky-d);
+      box-shadow: inset 0 4px 0 rgba(255, 255, 255, .50), 0 5px 0 var(--sky-d), 0 10px 18px rgba(45, 132, 212, 0.24) !important;
       color: #FFFFFF;
     }
+
+    .btn-3d-green:active:not(:disabled),
+    .btn-3d-gold:active:not(:disabled),
     .btn-3d-sky:active:not(:disabled) {
-      box-shadow: 0 1px 0 #1A5FA3;
+      transform: translateY(4px);
+      box-shadow: inset 0 3px 0 rgba(255, 255, 255, .35), 0 1px 0 rgba(0, 0, 0, .35) !important;
     }
 
-    /* Nút ✦ Start ✦ chuẩn mẫu ảnh vẽ tay */
+    /* Nút ✦ Start ✦: Đỏ dâu kẹo bóng + viền sticker trắng-xanh dương */
     .btn-start-capsule {
-      background: #FFFFFF;
-      border: 6px solid #FDF0A1;
+      background: linear-gradient(180deg, var(--berry-l) 0%, var(--berry) 55%, #E23952 100%) !important;
+      border: 5px solid var(--berry-d) !important;
       box-shadow:
-        0 7px 0 #DFCB5C,
-        0 16px 32px rgba(30, 63, 28, 0.18),
-        0 0 0 3px rgba(255, 255, 255, 0.72);
-      color: #7CCDF8;
+        inset 0 5px 0 rgba(255, 255, 255, .52),
+        0 8px 0 var(--berry-d),
+        0 0 0 4px #FFFFFF,
+        0 0 0 8px var(--sticker),
+        0 18px 30px rgba(45, 132, 212, .28) !important;
       transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease;
     }
     .btn-start-capsule:hover {
       transform: translateY(-3px) scale(1.045);
       box-shadow:
-        0 10px 0 #DFCB5C,
-        0 20px 38px rgba(30, 63, 28, 0.22),
-        0 0 0 4px rgba(255, 255, 255, 0.9);
+        inset 0 5px 0 rgba(255, 255, 255, .58),
+        0 11px 0 var(--berry-d),
+        0 0 0 4px #FFFFFF,
+        0 0 0 8px var(--sticker),
+        0 22px 36px rgba(45, 132, 212, .34) !important;
     }
     .btn-start-capsule:active {
       transform: translateY(4px) scale(0.985);
       box-shadow:
-        0 2px 0 #DFCB5C,
-        0 6px 14px rgba(30, 63, 28, 0.15);
+        inset 0 3px 0 rgba(255, 255, 255, .4),
+        0 2px 0 var(--berry-d),
+        0 0 0 4px #FFFFFF,
+        0 0 0 8px var(--sticker) !important;
+    }
+    .btn-start-capsule span {
+      color: #FFFFFF !important;
+      -webkit-text-stroke: 7px var(--berry-d);
+      paint-order: stroke fill;
+      text-shadow: 0 3px 0 var(--berry-d);
+    }
+    .btn-start-capsule svg {
+      color: #FFE885 !important;
+      filter: drop-shadow(0 2px 0 var(--sun-d));
     }
 
     /* =========================================================================
@@ -175,7 +309,6 @@
       animation: mouthTalk 0.24s ease-in-out infinite;
     }
 
-    /* Sóng âm thanh nhảy múa khi mascot đang thuyết minh */
     .voice-waves {
       display: inline-flex;
       align-items: flex-end;
@@ -252,7 +385,6 @@
       animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Hạt lấp lánh ăn mừng khi hoàn thành mốc */
     @keyframes burstSparkle {
       0% { opacity: 1; transform: translate(0, 0) scale(0.5) rotate(0deg); }
       100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--rot)); }
@@ -264,270 +396,86 @@
       animation: burstSparkle 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Viền chữ vẽ tay sạch sắc nét cho SVG Trang chủ */
     .handdrawn-outline {
       paint-order: stroke fill;
       stroke-linejoin: round;
       stroke-linecap: round;
     }
 
-    /* Thẻ chân dung Mục Vinh danh */
-    .honor-portrait-card {
-      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.2s ease;
+    /* =========================================================================
+       TRANG CHỦ: KHUNG STICKER XANH DƯƠNG + VIBE PICNIC ĐỒNG CỎ TƯƠI SÁNG
+       ========================================================================= */
+    #view-home > .kp-hero {
+      margin: 18px auto;
     }
-    .honor-portrait-card:hover {
-      transform: translateY(-6px);
+    #view-home > .kp-hero,
+    .kp-info {
+      border: 0 !important;
+      box-shadow:
+        0 0 0 6px #FFFFFF,
+        0 0 0 12px var(--sticker),
+        0 0 0 16px #FFFFFF,
+        0 0 0 19px rgba(45, 132, 212, .26),
+        0 24px 42px rgba(45, 132, 212, .20) !important;
     }
-    .honor-portrait-card:active {
-      transform: translateY(-1px);
-    }
-
-    /* ===== THEME: PICNIC TƯƠI SÁNG — STICKER TYPO 'KHÁM PHÁ HẠT NHÂN' ===== */
-    :root{
-      --berry:#FF5C72;
-      --berry-l:#FF8FA0;
-      --berry-d:#B8263F;
-      --leaf:#58CC36;
-      --leaf-l:#A8EE66;
-      --leaf-d:#227830;
-      --sun:#FFB830;
-      --sun-l:#FFE680;
-      --sun-d:#BD6808;
-      --sticker:#2D84D4;
-      --sky-l:#7FD2FA;
-      --cream:#FFFBF0;
-      --picnic-pink:#FFF0F3;
-      --ink:#2A3550;
+    .kp-hero-logo {
+      filter: drop-shadow(0 6px 0 rgba(30, 70, 120, .22));
     }
 
-    /* Nền caro picnic pastel nhẹ nhàng + ánh nắng kem ấm tươi sáng */
-    body{
-      background-color:#FFFDF5;
-      background-image:
-        linear-gradient(90deg, rgba(255,143,160,0.085) 50%, transparent 50%),
-        linear-gradient(rgba(255,143,160,0.085) 50%, transparent 50%),
-        radial-gradient(circle at 12% 10%, rgba(127,210,250,0.34) 0%, transparent 45%),
-        radial-gradient(circle at 88% 14%, rgba(255,230,128,0.42) 0%, transparent 45%),
-        radial-gradient(circle at 50% 92%, rgba(168,238,102,0.24) 0%, transparent 50%),
-        linear-gradient(180deg, #E5F5FF 0%, #FFFDF2 55%, #F2FCE4 100%);
-      background-size: 44px 44px, 44px 44px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-      background-attachment: fixed;
-      color: var(--ink);
-    }
-
-    h1,h2,h3,.font-display{font-family:"Baloo 2",Quicksand,Nunito,system-ui,sans-serif;letter-spacing:0}
-
-    /* Thanh điều hướng trên cùng: viền sticker xanh trời + bóng kem tươi */
-    header.sticky{
-      background:rgba(255,255,255,0.96)!important;
-      border-bottom:4px solid var(--sticker)!important;
-      box-shadow:0 4px 0 #fff, 0 8px 0 rgba(45,132,212,0.22), 0 12px 24px rgba(45,132,212,0.10)!important;
-    }
-    header nav{
-      background:linear-gradient(180deg,#F2F9FF,#E4F3FF)!important;
-      border:2.5px solid #8CC8F5!important;
-      box-shadow:inset 0 2px 0 rgba(255,255,255,0.85), 0 3px 0 rgba(45,132,212,0.14)!important;
-    }
-    .kp-pill{position:relative;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,#FFF3B0 0%,#FFD15C 48%,#FFAE2B 100%);color:#5C2D00;font:800 12.5px/1 "Baloo 2",sans-serif;letter-spacing:.01em;padding:6px 13px 6px 9px;border-radius:999px;border:2px solid #FFFFFF;box-shadow:0 0 0 2px #E08A1E,0 3px 0 2px #C8710B,inset 0 2px 0 rgba(255,255,255,.85),0 6px 14px rgba(217,119,6,.22);white-space:nowrap;flex-shrink:0;transition:transform .2s ease,box-shadow .2s ease;}.group:hover .kp-pill{transform:translateY(-1px);box-shadow:0 0 0 2px #E08A1E,0 4px 0 2px #C8710B,inset 0 2px 0 rgba(255,255,255,.9),0 8px 16px rgba(217,119,6,.28)}.kp-pill-icon{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:linear-gradient(135deg,#2C86D6,#4DBA2E);color:#FFFDF0;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 2px rgba(0,0,0,.18);flex-shrink:0}
-    .kp-badge{
-      background:linear-gradient(180deg,var(--berry-l),var(--berry));
-      border:2.5px solid var(--berry-d);
-      box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 3px 0 var(--berry-d);
-    }
-
-    /* Nút bóng kẹo sticker (đồng bộ typo Khám Phá Hạt Nhân) */
-    .btn-3d-green{
-      background:linear-gradient(180deg,var(--leaf-l),var(--leaf) 58%,#42B326);
-      border:3px solid var(--leaf-d);
-      box-shadow:inset 0 4px 0 rgba(255,255,255,.48),0 5px 0 var(--leaf-d)!important;
-    }
-    .btn-3d-gold{
-      background:linear-gradient(180deg,var(--sun-l),var(--sun) 58%,#F59C12);
-      border:3px solid var(--sun-d);
-      box-shadow:inset 0 4px 0 rgba(255,255,255,.55),0 5px 0 var(--sun-d)!important;
-    }
-    .btn-3d-sky{
-      background:linear-gradient(180deg,var(--sky-l),var(--sticker) 58%,#2270BA);
-      border:3px solid #185796;
-      box-shadow:inset 0 4px 0 rgba(255,255,255,.48),0 5px 0 #185796!important;
-    }
-    .btn-3d-green:active:not(:disabled),.btn-3d-gold:active:not(:disabled),.btn-3d-sky:active:not(:disabled){
-      transform:translateY(4px);
-      box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 1px 0 rgba(0,0,0,.35)!important;
-    }
-
-    /* Khung Sticker viền trắng + xanh trời chuẩn typo logo cho các mục */
-    #view-home>.kp-hero{margin:18px auto}
-    #view-home>.kp-hero,.kp-info{
-      border:0!important;
-      box-shadow:0 0 0 6px #fff,0 0 0 12px var(--sticker),0 0 0 16px #fff,0 0 0 19px rgba(45,132,212,.28),0 24px 40px rgba(45,132,212,.20)!important;
-    }
-    .kp-hero-logo{filter:drop-shadow(0 6px 0 rgba(30,70,120,.22))}
-
-    /* Nút Start: Đỏ dâu bóng kiểu sticker picnic */
-    .btn-start-capsule{
-      background:linear-gradient(180deg,var(--berry-l),var(--berry) 55%,#E23952)!important;
-      border:5px solid var(--berry-d)!important;
-      box-shadow:inset 0 5px 0 rgba(255,255,255,.5),0 8px 0 var(--berry-d),0 0 0 4px #fff,0 0 0 8px var(--sticker),0 18px 28px rgba(45,132,212,.28)!important;
-    }
-    .btn-start-capsule:hover{
-      box-shadow:inset 0 5px 0 rgba(255,255,255,.5),0 11px 0 var(--berry-d),0 0 0 4px #fff,0 0 0 8px var(--sticker),0 22px 32px rgba(45,132,212,.34)!important;
-    }
-    .btn-start-capsule:active{
-      box-shadow:inset 0 3px 0 rgba(255,255,255,.4),0 2px 0 var(--berry-d),0 0 0 4px #fff,0 0 0 8px var(--sticker)!important;
-    }
-    .btn-start-capsule span{color:#fff!important;-webkit-text-stroke:7px var(--berry-d);paint-order:stroke fill;text-shadow:0 3px 0 var(--berry-d)}
-    .btn-start-capsule svg{color:#FFE680!important;filter:drop-shadow(0 2px 0 var(--sun-d))}
-    :focus-visible{outline:4px solid var(--sticker);outline-offset:3px}
-    @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
-
-    /* ===== TRANG CHỦ: THÔNG TIN LỚP / THÀNH VIÊN / GIỚI THIỆU (VIBE PICNIC TƯƠI SÁNG) ===== */
-    .kp-info{
+    .kp-info {
       background:
-        radial-gradient(circle at 18% 25%, rgba(255,255,255,.45) 0 3px, transparent 4px) 0 0/48px 48px,
-        linear-gradient(145deg, #CCF5A3 0%, #9EE864 52%, #FFE999 100%)!important;
-    }
-    .kp-card{
-      background:rgba(255,255,255,.94);
-      border:3.5px solid #fff;
-      border-radius:26px;
-      box-shadow:0 6px 0 rgba(45,132,212,.18), 0 12px 24px rgba(34,120,48,.10);
-    }
-    .kp-class,.kp-group,.kp-thpt,.kp-school{font-family:"Baloo 2",sans-serif;font-weight:800;line-height:.95;paint-order:stroke fill;word-break:keep-all}
-    .kp-class{font-size:clamp(64px,10vw,116px);color:#FF6B7E;-webkit-text-stroke:12px var(--berry-d);text-shadow:0 6px 0 var(--berry-d);transform:rotate(-4deg);animation:kpWobble 3.6s ease-in-out infinite}
-    @keyframes kpWobble{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(-1.5deg) scale(1.04)}}
-    .kp-group{font-size:clamp(40px,5vw,60px);color:#8FD6FA;-webkit-text-stroke:10px #1A5FA3;text-shadow:0 4px 0 #1A5FA3}
-    .kp-thpt{font-size:clamp(20px,2.4vw,28px);color:#FFD34D;-webkit-text-stroke:7px var(--sun-d);text-shadow:0 3px 0 var(--sun-d);margin-bottom:6px}
-    .kp-school{font-size:clamp(38px,5vw,58px);color:#7BDB45;-webkit-text-stroke:10px var(--leaf-d);text-shadow:0 4px 0 var(--leaf-d)}
-
-    /* Đổi các nhãn nâu tối sang tông dâu hồng / nắng vàng picnic dễ thương */
-    .kp-badge-brown{
-      background:linear-gradient(180deg,var(--berry-l),var(--berry));
-      color:#fff;
-      font:800 clamp(14px,1.6vw,19px)/1.05 "Baloo 2",sans-serif;
-      text-align:center;
-      padding:10px 14px;
-      border-radius:20px;
-      border:3px solid #fff;
-      box-shadow:0 4px 0 var(--berry-d), 0 8px 16px rgba(184,38,63,.22);
-    }
-    .kp-pill-brown{
-      position:absolute;top:-24px;left:50%;transform:translateX(-50%);z-index:2;
-      background:linear-gradient(180deg,var(--sun-l),var(--sun));
-      color:#5A3200;
-      padding:6px 44px 4px;
-      border-radius:999px;
-      font:800 clamp(20px,2.4vw,28px)/1.2 "Baloo 2",sans-serif;
-      border:3.5px solid #fff;
-      box-shadow:0 4px 0 var(--sun-d), 0 8px 18px rgba(189,104,8,.22);
-    }
-    .kp-hint{
-      position:absolute;left:12px;right:84px;bottom:12px;
-      background:rgba(255,255,255,.94);
-      color:var(--ink);
-      border:2.5px solid #8CC8F5;
-      border-radius:16px;
-      padding:8px 14px;
-      font:800 13.5px/1.35 Nunito,sans-serif;
-      box-shadow:0 4px 12px rgba(45,132,212,.18);
-    }
-    .kp-chip{
-      background:linear-gradient(180deg,#FFF,#FFF7E0);
-      border:2.5px solid #8CC8F5;
-      border-radius:999px;
-      padding:6px 14px;
-      font:800 14px Nunito,sans-serif;
-      color:var(--ink);
-      box-shadow:0 2px 0 rgba(45,132,212,.16);
-    }
-    .kp-intro{color:var(--ink);font:700 16px/1.68 Nunito,sans-serif;max-width:62ch;align-self:center}
-    .kp-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:12px;background:linear-gradient(135deg,#E3F2FF,#FFF6DF);color:#5B6B8C;font:700 13px/1.3 Nunito,sans-serif}
-
-
-    /* ===== ẢNH TRANG CHỦ: ẢNH TỔ + ẢNH GIỚI THIỆU ===== */
-    .kp-team-card{border-radius:26px}
-    .kp-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-    .kp-photo-team{object-position:50% 38%}
-    .kp-team-card:hover .kp-photo-team,.kp-intro-frame:hover .kp-photo-intro{transform:scale(1.035)}
-
-    .kp-intro-frame{border:4px solid #fff;box-shadow:0 0 0 3px #8CC8F5,0 10px 22px rgba(45,132,212,.22);background:#CFE8FA}
-    .kp-photo-tag{position:absolute;left:10px;bottom:10px;z-index:2;background:rgba(255,255,255,.95);color:var(--ink);
-      border:2.5px solid #8CC8F5;border-radius:999px;padding:4px 12px;font:800 12.5px/1.2 Nunito,sans-serif;box-shadow:0 3px 8px rgba(45,132,212,.2)}
-    @media (max-width:640px){
-      .kp-hint{font-size:12px;padding:6px 10px;right:76px}
-      .kp-intro{font-size:15px}
+        radial-gradient(circle at 18% 24%, rgba(255, 255, 255, .52) 0 3px, transparent 4px) 0 0/46px 46px,
+        linear-gradient(135deg, #CCF0FF 0%, #CFF7AA 46%, #FFF1B3 82%, #FFE6EE 100%) !important;
     }
 
-    /* ===== ĐỒNG BỘ MỤC 2, 3, 4, 5 & MODAL THEO STYLE STICKER PICNIC ===== */
-    #view-timeline .lg\:col-span-6 > div,
-    #view-timeline #knowledge-panel{
-      border:3px solid #fff!important;
-      box-shadow:0 0 0 4px #9CCBF0, 0 16px 36px rgba(45,132,212,.14)!important;
-    }
-    #roadmap-stage{
-      background:
-        radial-gradient(circle at 20% 18%, rgba(255,255,255,.45) 0 3px, transparent 4px) 0 0/46px 46px,
-        linear-gradient(180deg, #E8FAC4 0%, #D4F39E 52%, #FFF3BE 100%)!important;
-      border:3px solid #fff!important;
-      box-shadow:inset 0 2px 10px rgba(34,120,48,.10), 0 0 0 2px #B7E48A!important;
-    }
-    #view-items > div,
-    #view-sim > div,
-    #view-honors > div{
-      background:
-        radial-gradient(circle at 18% 22%, rgba(255,255,255,.55) 0 2.5px, transparent 3.5px) 0 0/40px 40px,
-        linear-gradient(135deg, #DDF4FF 0%, #EBF9CA 48%, #FFF5C4 82%, #FFE8EE 100%)!important;
-      border:0!important;
-      box-shadow:0 0 0 5px #fff, 0 0 0 10px var(--sticker), 0 0 0 14px #fff, 0 22px 42px rgba(45,132,212,.18)!important;
-    }
-    #view-items .lg\:col-span-5,
-    #view-items .lg\:col-span-7{
-      border:3px solid #fff!important;
-      box-shadow:0 10px 26px rgba(45,132,212,.12), 0 4px 0 rgba(140,200,245,.45)!important;
-    }
-    #honors-filter-bar{
-      border:2.5px solid #8CC8F5!important;
-      box-shadow:0 4px 0 rgba(45,132,212,.14)!important;
-    }
-    .honor-portrait-card{
-      box-shadow:0 6px 0 rgba(45,132,212,.14), 0 12px 24px rgba(34,120,48,.08)!important;
-    }
-    .honor-portrait-card:hover{
-      box-shadow:0 8px 0 rgba(255,176,46,.32), 0 18px 34px rgba(255,176,46,.22)!important;
-    }
-    #item-detail-modal > div,
-    #honor-detail-modal > div,
-    #reset-modal > div{
-      border:4px solid #fff!important;
-      box-shadow:0 0 0 5px var(--sticker), 0 24px 50px rgba(42,53,80,.28)!important;
-    }
-    #toast{
-      border:3px solid #fff!important;
-      box-shadow:0 0 0 3px var(--leaf), 0 12px 28px rgba(34,120,48,.22)!important;
-    }
-  
-    /* ===== NÂNG CẤP GIAO DIỆN PICNIC STICKER TỔNG THỂ (MỤC 1, 2, 3, 5) ===== */
-    body {
-      background-image:
-        radial-gradient(rgba(134, 190, 234, 0.22) 1.3px, transparent 1.3px),
-        radial-gradient(circle at 10% 8%, rgba(224, 244, 255, 0.92) 0%, transparent 42%),
-        radial-gradient(circle at 90% 14%, rgba(254, 249, 195, 0.88) 0%, transparent 44%),
-        radial-gradient(circle at 50% 96%, rgba(217, 237, 184, 0.62) 0%, transparent 48%);
-      background-size: 26px 26px, 100% 100%, 100% 100%, 100% 100%;
+    .kp-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 3.5px solid #FFFFFF;
+      border-radius: 26px;
+      box-shadow:
+        0 6px 0 rgba(45, 132, 212, .18),
+        0 12px 24px rgba(34, 120, 48, .10);
     }
 
-    /* Dải kẻ sọc gingham picnic siêu dịu cho đầu thẻ */
-    .kp-picnic-stripe {
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(255, 255, 255, 0.38) 0px,
-        rgba(255, 255, 255, 0.38) 8px,
-        transparent 8px,
-        transparent 16px
-      );
+    .kp-class, .kp-group, .kp-thpt, .kp-school {
+      font-family: "Baloo 2", sans-serif;
+      font-weight: 800;
+      line-height: .95;
+      paint-order: stroke fill;
+      word-break: keep-all;
+    }
+    .kp-class {
+      font-size: clamp(64px, 10vw, 116px);
+      color: #FF6B81;
+      -webkit-text-stroke: 12px var(--berry-d);
+      text-shadow: 0 6px 0 var(--berry-d);
+      transform: rotate(-4deg);
+      animation: kpWobble 3.6s ease-in-out infinite;
+    }
+    @keyframes kpWobble {
+      0%, 100% { transform: rotate(-4deg) scale(1); }
+      50% { transform: rotate(-1.5deg) scale(1.04); }
+    }
+    .kp-group {
+      font-size: clamp(40px, 5vw, 60px);
+      color: #8FD6FA;
+      -webkit-text-stroke: 10px var(--sky-d);
+      text-shadow: 0 4px 0 var(--sky-d);
+    }
+    .kp-thpt {
+      font-size: clamp(20px, 2.4vw, 28px);
+      color: #FFD34D;
+      -webkit-text-stroke: 7px var(--sun-d);
+      text-shadow: 0 3px 0 var(--sun-d);
+      margin-bottom: 6px;
+    }
+    .kp-school {
+      font-size: clamp(38px, 5vw, 58px);
+      color: #7BDB45;
+      -webkit-text-stroke: 10px var(--leaf-d);
+      text-shadow: 0 4px 0 var(--leaf-d);
     }
 
-    /* Thẻ lớp học trang chủ kiểu huy hiệu picnic */
     .kp-crest-card {
       position: relative;
       background:
@@ -550,23 +498,132 @@
       box-shadow: 0 2px 0 rgba(45, 132, 212, 0.16);
     }
 
+    .kp-badge-brown {
+      background: linear-gradient(180deg, var(--berry-l), var(--berry));
+      color: #FFFFFF;
+      font: 800 clamp(14px, 1.6vw, 19px)/1.05 "Baloo 2", sans-serif;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 20px;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 4px 0 var(--berry-d), 0 8px 16px rgba(196, 43, 72, .22);
+    }
+    .kp-pill-brown {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      background: linear-gradient(180deg, var(--sun-l), var(--sun));
+      color: #5A3200;
+      padding: 6px 44px 4px;
+      border-radius: 999px;
+      font: 800 clamp(20px, 2.4vw, 28px)/1.2 "Baloo 2", sans-serif;
+      border: 3.5px solid #FFFFFF;
+      box-shadow: 0 4px 0 var(--sun-d), 0 8px 18px rgba(189, 104, 8, .22);
+    }
+    .kp-hint {
+      position: absolute;
+      left: 12px;
+      right: 84px;
+      bottom: 12px;
+      background: rgba(255, 255, 255, .95);
+      color: var(--ink);
+      border: 2.5px solid #8CC8F5;
+      border-radius: 16px;
+      padding: 8px 14px;
+      font: 800 13.5px/1.35 Nunito, sans-serif;
+      box-shadow: 0 4px 12px rgba(45, 132, 212, .18);
+    }
+    .kp-chip {
+      background: linear-gradient(180deg, #FFFFFF, #FFF7E0);
+      border: 2.5px solid #8CC8F5;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font: 800 14px Nunito, sans-serif;
+      color: var(--ink);
+      box-shadow: 0 2px 0 rgba(45, 132, 212, .16);
+    }
+    .kp-intro {
+      color: var(--ink);
+      font: 700 16px/1.68 Nunito, sans-serif;
+      max-width: 62ch;
+      align-self: center;
+    }
+    .kp-ph {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      padding: 12px;
+      background: linear-gradient(135deg, #E3F2FF, #FFF6DF);
+      color: var(--sub);
+      font: 700 13px/1.3 Nunito, sans-serif;
+    }
+
+    /* ẢNH TRANG CHỦ: ẢNH TỔ + ẢNH GIỚI THIỆU */
+    .kp-team-card { border-radius: 26px; }
+    .kp-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s cubic-bezier(.2, .7, .2, 1);
+    }
+    .kp-photo-team { object-position: 50% 38%; }
+    .kp-team-card:hover .kp-photo-team,
+    .kp-intro-frame:hover .kp-photo-intro { transform: scale(1.035); }
+
+    .kp-intro-frame {
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 0 0 3px #8CC8F5, 0 10px 22px rgba(45, 132, 212, .22);
+      background: #CFE8FA;
+    }
+    .kp-photo-tag {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      z-index: 2;
+      background: rgba(255, 255, 255, .95);
+      color: var(--ink);
+      border: 2.5px solid #8CC8F5;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font: 800 12.5px/1.2 Nunito, sans-serif;
+      box-shadow: 0 3px 8px rgba(45, 132, 212, .20);
+    }
+    @media (max-width: 640px) {
+      .kp-hint { font-size: 12px; padding: 6px 10px; right: 76px; }
+      .kp-intro { font-size: 15px; }
+    }
+
     /* 4 thẻ lối tắt khám phá trên Trang chủ */
     .kp-quick-card {
       background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF6 100%);
       border: 2.5px solid #FFFFFF;
       border-radius: 22px;
-      box-shadow: 0 0 0 2.5px #B6DCFA, 0 5px 0 rgba(45, 132, 212, 0.16), 0 10px 20px rgba(45, 132, 212, 0.09);
+      box-shadow:
+        0 0 0 2.5px #B6DCFA,
+        0 5px 0 rgba(45, 132, 212, 0.16),
+        0 10px 20px rgba(45, 132, 212, 0.09);
       transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
     }
     .kp-quick-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 0 0 2.5px #FFB02E, 0 8px 0 rgba(217, 119, 6, 0.22), 0 16px 26px rgba(245, 183, 39, 0.18);
+      box-shadow:
+        0 0 0 2.5px #FFB02E,
+        0 8px 0 rgba(217, 119, 6, 0.22),
+        0 16px 26px rgba(245, 183, 39, 0.18);
     }
     .kp-quick-card:active {
       transform: translateY(1px);
     }
 
-    /* Chip điểm nhấn nhỏ trong khung Giới thiệu */
     .kp-intro-badge {
       display: inline-flex;
       align-items: center;
@@ -574,60 +631,147 @@
       padding: 5px 12px;
       border-radius: 999px;
       font: 800 12px/1.2 Nunito, sans-serif;
-      border: 2px solid #fff;
+      border: 2px solid #FFFFFF;
       box-shadow: 0 2px 6px rgba(45, 132, 212, 0.12);
     }
 
-    /* Mục 2: Dải màu đầu thẻ kiến thức & nút chuyển mốc nhanh */
+    /* Dải kẻ sọc gingham picnic dịu cho đầu thẻ */
+    .kp-picnic-stripe {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.40) 0px,
+        rgba(255, 255, 255, 0.40) 8px,
+        transparent 8px,
+        transparent 16px
+      );
+    }
+
+    /* =========================================================================
+       ĐỒNG BỘ MỤC 2, 3, 4, 5, FOOTER & MODAL — GRADIENT XANH DƯƠNG + PICNIC
+       ========================================================================= */
+    #view-timeline .lg\:col-span-6 > div,
+    #view-timeline #knowledge-panel {
+      background: #FFFFFF !important;
+      border: 3px solid #FFFFFF !important;
+      box-shadow:
+        0 0 0 4px #9CCBF0,
+        0 16px 36px rgba(45, 132, 212, 0.14) !important;
+    }
+
+    #roadmap-stage {
+      background:
+        radial-gradient(circle at 20% 18%, rgba(255, 255, 255, .52) 0 3px, transparent 4px) 0 0/46px 46px,
+        linear-gradient(180deg, #E8FAC4 0%, #D4F39E 52%, #FFF3BE 100%) !important;
+      border: 3px solid #FFFFFF !important;
+      box-shadow: inset 0 2px 10px rgba(34, 120, 48, .10), 0 0 0 2.5px #B7E48A !important;
+    }
+
     #kp-accent-bar {
       height: 8px;
       width: 100%;
       transition: background 0.3s ease;
     }
+
     .kp-formula-card {
       position: relative;
-      background: linear-gradient(135deg, #F0F9FF 0%, #FFFDF0 100%);
+      background: linear-gradient(135deg, #EDF8FF 0%, #FFFDF0 100%);
       border: 2px solid #8CC8F5;
       box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.9), 0 4px 12px rgba(45, 132, 212, 0.08);
     }
 
-    /* Mục 3: Thẻ thông số nhỏ & hiệu ứng spotlight sân khấu */
+    #view-items > div,
+    #view-sim > div,
+    #view-honors > div {
+      background:
+        radial-gradient(circle at 18% 22%, rgba(255, 255, 255, .58) 0 2.5px, transparent 3.5px) 0 0/40px 40px,
+        linear-gradient(135deg, #D6F1FF 0%, #EBF9CA 46%, #FFF5C4 80%, #FFE8EE 100%) !important;
+      border: 0 !important;
+      box-shadow:
+        0 0 0 5px #FFFFFF,
+        0 0 0 10px var(--sticker),
+        0 0 0 14px #FFFFFF,
+        0 22px 42px rgba(45, 132, 212, .18) !important;
+    }
+
+    #view-items .lg\:col-span-5,
+    #view-items .lg\:col-span-7 {
+      border: 3px solid #FFFFFF !important;
+      box-shadow:
+        0 10px 26px rgba(45, 132, 212, .12),
+        0 4px 0 rgba(140, 200, 245, .45) !important;
+    }
+
     .kp-item-mini-stat {
-      background: linear-gradient(180deg, #FFFFFF 0%, #F7FCFF 100%);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4FBFF 100%);
       border: 2px solid #CBE7FC;
       border-radius: 18px;
       padding: 10px 14px;
       box-shadow: 0 3px 0 rgba(140, 200, 245, 0.35);
     }
 
-    /* Mục 5: Dải băng dán washi tape picnic trên thẻ chân dung */
+    #honors-filter-bar {
+      background: rgba(255, 255, 255, 0.88) !important;
+      border: 2.5px solid #8CC8F5 !important;
+      box-shadow: 0 4px 0 rgba(45, 132, 212, .14) !important;
+    }
+
+    /* Thẻ chân dung Mục Vinh danh kiểu polaroid + washi tape picnic */
     .honor-portrait-card {
+      background: #FFFFFF !important;
       transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+      box-shadow: 0 6px 0 rgba(45, 132, 212, .14), 0 12px 24px rgba(34, 120, 48, .08) !important;
     }
     .honor-portrait-card:hover {
-      transform: translateY(-5px) rotate(-0.4deg);
+      transform: translateY(-6px) rotate(-0.4deg);
+      box-shadow: 0 8px 0 rgba(255, 176, 46, .32), 0 18px 34px rgba(255, 176, 46, .22) !important;
     }
+    .honor-portrait-card:active {
+      transform: translateY(-1px);
+    }
+
     .kp-washi-tape {
       position: absolute;
       top: -9px;
       left: 50%;
-      transform: translateX(-50%) rotate(-1.5deg);
-      width: 58px;
+      transform: translateX(-50%) rotate(-1.6deg);
+      width: 60px;
       height: 18px;
       border-radius: 6px;
       background: repeating-linear-gradient(
         90deg,
-        rgba(254, 240, 138, 0.92) 0 8px,
-        rgba(255, 251, 220, 0.95) 8px 16px
+        rgba(255, 168, 186, 0.90) 0 8px,
+        rgba(255, 246, 206, 0.95) 8px 16px
       );
-      border: 1.5px solid rgba(236, 201, 88, 0.7);
-      box-shadow: 0 2px 5px rgba(180, 120, 20, 0.14);
+      border: 1.5px solid rgba(255, 135, 160, 0.62);
+      box-shadow: 0 2px 5px rgba(180, 100, 110, 0.14);
       pointer-events: none;
       z-index: 10;
     }
 
-  
-    /* ===== #2: CHUYỂN ĐỘNG NHẸ SỐNG ĐỘNG TRÊN BANNER TRANG CHỦ ===== */
+    footer > div {
+      background: rgba(255, 255, 255, 0.92) !important;
+      box-shadow:
+        0 0 0 3px #9CCBF0,
+        0 10px 24px rgba(45, 132, 212, 0.12) !important;
+    }
+
+    #item-detail-modal > div,
+    #honor-detail-modal > div,
+    #reset-modal > div {
+      background: #FFFFFF !important;
+      border: 4px solid #FFFFFF !important;
+      box-shadow: 0 0 0 5px var(--sticker), 0 24px 50px rgba(42, 53, 80, .28) !important;
+      animation: modalPopIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    #toast {
+      border: 3px solid #FFFFFF !important;
+      box-shadow: 0 0 0 3px var(--leaf), 0 12px 28px rgba(34, 120, 48, .22) !important;
+    }
+
+    /* =========================================================================
+       CHUYỂN ĐỘNG NHẸ SỐNG ĐỘNG TRÊN BANNER TRANG CHỦ
+       ========================================================================= */
     @keyframes heroCloudDrift {
       0%, 100% { transform: translateX(0px); }
       50% { transform: translateX(16px); }
@@ -656,43 +800,40 @@
     .hero-star-delay { animation: heroStarTwinkle 3.8s ease-in-out 1.1s infinite; transform-box: fill-box; transform-origin: center; }
     .hero-orbit-float { animation: heroMascotOrbit 3.4s ease-in-out infinite; }
 
-    /* ===== #4: THANH CUỘN PASTEL & HIỆU ỨNG MỞ MODAL ===== */
-    html {
-      scrollbar-width: thin;
-      scrollbar-color: #7CCDF8 #FFF6DF;
-    }
+    /* =========================================================================
+       THANH CUỘN GRADIENT XANH DƯƠNG PICNIC & HIỆU ỨNG MỞ MODAL
+       ========================================================================= */
     ::-webkit-scrollbar {
       width: 10px;
       height: 10px;
     }
     ::-webkit-scrollbar-track {
-      background: #FFF6DF;
+      background: #FFF8E6;
     }
     ::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, #8CC8F5 0%, #67C6F7 55%, #8CDE4A 100%);
+      background: linear-gradient(180deg, #8CC8F5 0%, #58B8F6 52%, #8CE553 100%);
       border-radius: 999px;
-      border: 2px solid #FFF6DF;
+      border: 2px solid #FFF8E6;
     }
     ::-webkit-scrollbar-thumb:hover {
       background: linear-gradient(180deg, #5BB6F5 0%, #2C86D6 60%, #4DBA2E 100%);
     }
+
     @keyframes modalPopIn {
       0% { opacity: 0; transform: translateY(10px) scale(0.96); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    #item-detail-modal > div,
-    #honor-detail-modal > div,
-    #reset-modal > div {
-      animation: modalPopIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-    }
 
     @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
       .hero-cloud-a, .hero-cloud-b, .hero-steam, .hero-steam-delay,
       .hero-star, .hero-star-delay, .hero-orbit-float {
         animation: none !important;
       }
     }
-
   </style>
 </head>
 <body class="antialiased selection:bg-butterSoft/70 selection:text-forestInk">
@@ -2722,7 +2863,7 @@
         }
         if (mobBtn) {
           mobBtn.className = isActive
-            ? "flex-1 py-2 px-1 rounded-full font-black text-[11px] sm:text-xs whitespace-nowrap bg-[#2C86D6] text-white shadow-sm transition-all"
+            ? "flex-1 py-2 px-1 rounded-full font-black text-[11px] sm:text-xs whitespace-nowrap bg-gradient-to-b from-[#67C6F7] to-[#2C86D6] text-white shadow-sm transition-all"
             : "flex-1 py-2 px-1 rounded-full font-extrabold text-[11px] sm:text-xs whitespace-nowrap text-forestSub bg-[#EAF5FF] transition-all";
         }
       });
